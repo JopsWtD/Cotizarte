@@ -74,9 +74,9 @@ public class SecurityConfig {
                         .requestMatchers("/api/bakery-admins/me").hasRole(ADMIN)
 
                         // Consultas y gestión de cuentas (no existe rol de plataforma en el esquema)
-                        .requestMatchers("/api/users", "/api/users/**").hasRole(ADMIN)
-                        .requestMatchers(HttpMethod.GET, "/api/customers", "/api/customers/*").hasRole(ADMIN)
-                        .requestMatchers(HttpMethod.GET, "/api/bakery-admins", "/api/bakery-admins/*").hasRole(ADMIN)
+                        .requestMatchers("/api/users", "/api/users/**").denyAll()
+                        .requestMatchers(HttpMethod.GET, "/api/customers", "/api/customers/*").denyAll()
+                        .requestMatchers(HttpMethod.GET, "/api/bakery-admins", "/api/bakery-admins/*").denyAll()
 
                         // Resto (administración de reposterías, catálogo, pedidos, inventario):
                         // autenticado; los casos de uso validan rol y propiedad.
