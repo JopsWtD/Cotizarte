@@ -1,0 +1,21 @@
+package com.cotizarte.backend.infrastructure.adapter.out.mysql.helper;
+
+import com.cotizarte.backend.infrastructure.adapter.out.mysql.entity.RecipeEntity;
+import org.springframework.data.jpa.domain.Specification;
+import java.util.Locale;
+import com.cotizarte.backend.domain.enums.*;
+
+public final class RecipeSpecification {
+    private RecipeSpecification() {}
+    public static Specification<RecipeEntity> scopeIs(Long id) {
+        return (root, query, cb) -> cb.equal(root.get("bakeryId"), id);
+    }
+    public static Specification<RecipeEntity> nameStartsWith(String name) {
+        return (root, query, cb) -> name == null || name.isBlank() ? null
+                : cb.like(cb.lower(root.get("name")), escape(name.strip().toLowerCase(Locale.ROOT)) + "%", '\\');
+    }
+    private static String escape(String s) { return s.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_"); }
+    public static Specification<RecipeEntity> activeIs(Boolean active) {
+        return (root, query, cb) -> active == null ? null : cb.equal(root.get("active"), active);
+    }
+}
