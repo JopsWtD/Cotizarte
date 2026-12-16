@@ -75,7 +75,7 @@ CORS: orígenes configurables; métodos GET, POST, PUT, PATCH, DELETE y OPTIONS;
 | `/api/users/me/**` | Autenticado |
 | `/api/customers/me/**` | `CUSTOMER` |
 | `GET /api/bakery-admins/me` | `BAKERY_ADMIN` |
-| `/api/users/**`, `GET /api/customers[/{id}]`, `GET /api/bakery-admins[/{id}]` | `BAKERY_ADMIN` |
+| `/api/users/**`, `GET /api/customers[/{id}]`, `GET /api/bakery-admins[/{id}]` | `403` |
 | Resto (`/api/bakeries/**`, `/api/orders/**`…) | Autenticado; rol y propiedad se validan en los casos de uso |
 
 ## 4. Endpoints
@@ -92,9 +92,9 @@ Todas las respuestas usan `{message, status, data}`. Las páginas aceptan `page`
 | PATCH | `/api/users/me/password` | `{currentPassword, newPassword}` |
 | PATCH | `/api/users/me/deactivate` | Desactivar la cuenta propia |
 | GET | `/api/customers/me`, `/api/bakery-admins/me` | Perfil del rol |
-| GET | `/api/users?email=&firstName=&middleName=&surname=&secondSurname=&phone=&role=&active=` | Búsqueda (admin) |
-| GET | `/api/users/{id}`, `/api/customers`, `/api/customers/{id}`, `/api/bakery-admins`, `/api/bakery-admins/{id}` | Consultas (admin) |
-| PATCH | `/api/users/{id}/activate`, `/api/users/{id}/deactivate` | Admin: solo cuentas de clientes o la propia |
+| GET | `/api/users?email=&firstName=&middleName=&surname=&secondSurname=&phone=&role=&active=` | Deshabilitado (403) |
+| GET | `/api/users/{id}`, `/api/customers`, `/api/customers/{id}`, `/api/bakery-admins`, `/api/bakery-admins/{id}` | Deshabilitado (403) |
+| PATCH | `/api/users/{id}/activate`, `/api/users/{id}/deactivate` | Deshabilitado (403) |
 
 ### Direcciones (cliente autenticado)
 | Método | Ruta |
@@ -141,7 +141,7 @@ Ejemplos:
 ## 5. Decisiones del prototipo
 
 - **Registro de administradores público.** Un administrador solo controla sus propias reposterías.
-- **Sin rol de plataforma.** El ENUM de `users.role` solo tiene `CUSTOMER` y `BAKERY_ADMIN`. Un administrador puede consultar usuarios y activar o desactivar cuentas de clientes y la suya; nunca la de otro administrador.
+- **Sin rol de plataforma.** Cada cuenta gestiona exclusivamente su perfil. Las rutas de administración global están bloqueadas.
 - **Tokens y cuentas desactivadas.** Las rutas que usan `CurrentUserPort` rechazan cuentas desactivadas aunque el token siga vigente. El cierre de sesión consiste en descartar el token en el cliente.
 - **Variantes y peso.** Con `sizeId`, `weight` debe ser `null`, porque el peso lo da el tamaño. Sin `sizeId`, `weight` es obligatorio y mayor que 0 (`chk_productvariants_correct_weight`). El tamaño debe estar activo y pertenecer a la misma repostería, y la receta también.
 - **Sin eliminación física en catálogo.** Productos, variantes, tamaños y reposterías se activan o desactivan. Las categorías no tienen estado: se eliminan solo si ningún producto las usa (409 en caso contrario).
