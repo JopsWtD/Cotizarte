@@ -1,0 +1,9 @@
+main nav { margin-top: .7rem; border-block: 1px solid var(--edge); }
+main nav a { padding: .35rem .6rem; border-radius: .55rem; }
+main nav a:hover, main nav a[aria-current] { background: #f7dce0; }
+dialog { width: min(94%, 38rem); max-height: 90dvh; color: inherit; }
+dialog::backdrop { background: #30152199; }
+dialog form { border: none; padding: 0; box-shadow: none; }
+dialog > button { background: #f4e4e5; color: var(--wine); width: 100%; }
+dialog .row { padding-bottom: .8rem; border-bottom: 1px solid var(--edge); }
+dialog .row input { flex-basis: 6rem; }
