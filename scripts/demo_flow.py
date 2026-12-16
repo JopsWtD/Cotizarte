@@ -1,5 +1,6 @@
 """Run against a disposable local CotizArte database only."""
 import json
+import os
 import secrets
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
@@ -11,7 +12,7 @@ def call(path, token=None, body=None, method=None, expected=200):
     headers = {'Content-Type': 'application/json'}
     if token:
         headers['Authorization'] = 'Bearer ' + token
-    req = Request('http://localhost:8080/api/' + path,
+    req = Request(f"http://127.0.0.1:{int(os.getenv('COTIZARTE_TEST_PORT', '8080'))}/api/" + path,
                   json.dumps(body).encode() if body is not None else None,
                   headers, method=method)
     try:
