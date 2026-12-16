@@ -121,7 +121,7 @@ class WorkflowTest {
             ctx.setServletContext(new MockServletContext());
             TestPropertySourceUtils.addInlinedPropertiesToEnvironment(ctx,
                     "cotizarte.jwt.secret=" + UUID.randomUUID(), "cotizarte.jwt.expiration-minutes=120",
-                    "cotizarte.jwt.issuer=cotizarte-backend", "cotizarte.cors.allowed-origins=http://localhost:5173");
+                    "cotizarte.jwt.issuer=cotizarte-backend", "cotizarte.cors.allowed-origins=http://localhost:5500,http://127.0.0.1:5500");
             ctx.register(Web.class);
             ctx.addBeanFactoryPostProcessor(factory -> {
                 for (var port : List.of(UserRepositoryPort.class, CustomerRepositoryPort.class,
@@ -138,10 +138,12 @@ class WorkflowTest {
             });
             ctx.refresh();
             mvc = MockMvcBuilders.webAppContextSetup(ctx).apply(springSecurity()).build();
-            var preflight = mvc.perform(options("/api/orders").header("Origin","http://localhost:5173")
-                    .header("Access-Control-Request-Method","PATCH")
-                    .header("Access-Control-Request-Headers","Authorization")).andReturn().getResponse();
-            assertEquals("http://localhost:5173", preflight.getHeader("Access-Control-Allow-Origin"));
+            for (String origin : java.util.List.of("http://localhost:5500", "http://127.0.0.1:5500")) {
+                var preflight = mvc.perform(options("/api/orders").header("Origin", origin)
+                        .header("Access-Control-Request-Method", "PATCH")
+                        .header("Access-Control-Request-Headers", "Authorization")).andReturn().getResponse();
+                assertEquals(origin, preflight.getHeader("Access-Control-Allow-Origin"));
+            }
             call("GET","users/me",null,null,401);
             call("POST","customers",null,Map.of(),400);
             String admin = register("bakery-admins","admin@example.com");

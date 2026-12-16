@@ -28,25 +28,17 @@ Define las variables en el entorno de la terminal o en la configuración de ejec
 | `DB_PASSWORD` | Contraseña del usuario |
 | `JWT_SECRET` | Secreto aleatorio de al menos 32 caracteres, por ejemplo generado con `openssl rand -base64 48` |
 | `JWT_EXPIRATION_MINUTES` | Opcional, 120 por defecto |
-| `CORS_ALLOWED_ORIGINS` | Opcional, `http://localhost:5173` por defecto |
+| `CORS_ALLOWED_ORIGINS` | Opcional, `http://localhost:5500` y `http://127.0.0.1:5500` por defecto |
 
-Abre `backend/pom.xml` en IntelliJ IDEA con JDK 27 y ejecuta `BackendApplication`. También puedes iniciar la API desde la raíz con Maven.
-
-```sh
-mvn -f backend/pom.xml spring-boot:run
-```
-
-La API escucha en `http://localhost:8080/api`. Al arrancar, valida que la base coincida con el modelo.
+En IntelliJ IDEA, configura **BackendApplication** en **Run → Edit Configurations** con JDK 27 y las variables anteriores de `backend/.env`. Ejecuta esa clase y espera a que la API responda en `http://localhost:8080/api`.
 
 ## Frontend
 
-Sirve `frontend/` mediante HTTP en el puerto 5173. Por ejemplo, desde la raíz con Python 3 ejecuta lo siguiente.
+1. Abre la carpeta `frontend` e instala la extensión **Live Server**.
+2. En la configuración de VS Code, establece **Live Server › Settings: Port** en `5500`.
+3. Haz clic derecho en `index.html` y selecciona **Open with Live Server**.
 
-```sh
-python3 -m http.server 5173 --bind 127.0.0.1 --directory frontend
-```
-
-Abre [CotizArte](http://localhost:5173) usando exactamente ese origen.
+El backend acepta `http://localhost:5500` y `http://127.0.0.1:5500`. Usa el mismo origen durante toda la sesión. El frontend consulta la API mediante Fetch.
 
 ## Datos de prueba opcionales
 
