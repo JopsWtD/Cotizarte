@@ -1,6 +1,6 @@
 import {useState,useEffect} from 'react'
 export type Row=Record<string,any>
-export const base=((import.meta as any).env.VITE_API_BASE_URL||'http://localhost:8080').replace(/\/$/,'')
+export const base=(import.meta.env.VITE_API_BASE_URL||'http://localhost:8080').replace(/\/$/,'')
 export const session=()=>JSON.parse(sessionStorage.session||'null')
 export const go=(path:string)=>{location.hash=path}
 export const money=(n:number)=>n.toLocaleString('es-CO',{style:'currency',currency:'COP'})
