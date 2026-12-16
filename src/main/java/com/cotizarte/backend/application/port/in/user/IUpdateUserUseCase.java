@@ -4,6 +4,6 @@ import com.cotizarte.backend.domain.model.User;
 
 public interface IUpdateUserUseCase {
 
-    User updateUser (Long id, User user);
+    User updateUser(Long id, User user);
 
 }

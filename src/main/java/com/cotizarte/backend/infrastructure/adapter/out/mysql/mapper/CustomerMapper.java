@@ -1,21 +1,11 @@
 package com.cotizarte.backend.infrastructure.adapter.out.mysql.mapper;
 
-import com.cotizarte.backend.application.port.out.UserRepositoryPort;
 import com.cotizarte.backend.domain.model.Customer;
 import com.cotizarte.backend.infrastructure.adapter.out.mysql.entity.CustomerEntity;
-import com.cotizarte.backend.infrastructure.adapter.out.mysql.entity.UserEntity;
-import lombok.RequiredArgsConstructor;
 
-@RequiredArgsConstructor
-public class CustomerMapper {
+public final class CustomerMapper {
 
-    private final UserRepositoryPort userRepositoryPort;
-
-    public static CustomerEntity toEntity(Customer customer) {
-
-        if (customer == null) return null;
-
-        return CustomerEntity.builder().user(UserMapper.toEntity(customer.getUser())).build();
+    private CustomerMapper() {
     }
 
     public static Customer toModel(CustomerEntity customerEntity) {

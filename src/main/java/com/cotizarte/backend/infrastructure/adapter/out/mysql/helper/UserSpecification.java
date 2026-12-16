@@ -1,39 +1,52 @@
 package com.cotizarte.backend.infrastructure.adapter.out.mysql.helper;
 
+import com.cotizarte.backend.application.dto.UserSearchCriteria;
 import com.cotizarte.backend.domain.enums.Role;
 import com.cotizarte.backend.infrastructure.adapter.out.mysql.entity.UserEntity;
 import org.springframework.data.jpa.domain.Specification;
 
-public class UserSpecification {
+import java.util.List;
+
+public final class UserSpecification {
+
+    private UserSpecification() {
+    }
+
+    public static Specification<UserEntity> fromCriteria(UserSearchCriteria criteria) {
+        return Specification.allOf(List.of(
+                emailStartsWith(criteria.getEmail()),
+                firstNameStartsWith(criteria.getFirstName()),
+                middleNameStartsWith(criteria.getMiddleName()),
+                surnameStartsWith(criteria.getSurname()),
+                secondSurnameStartsWith(criteria.getSecondSurname()),
+                phoneStartsWith(criteria.getPhone()),
+                userRoleIs(criteria.getRole()),
+                isUserActive(criteria.getActive())
+        ));
+    }
 
     public static Specification<UserEntity> emailStartsWith(String email) {
-        return (root, query, criteriaBuilder) ->
-                (email == null || email.isBlank()) ? null
-                        : criteriaBuilder.like(criteriaBuilder.lower(root.get("email")), email.toLowerCase() + "%");
+        return startsWith("email", email);
     }
 
     public static Specification<UserEntity> firstNameStartsWith(String firstName) {
-        return (root, query, criteriaBuilder) ->
-                (firstName == null || firstName.isBlank()) ? null
-                        : criteriaBuilder.like(criteriaBuilder.lower(root.get("firstName")), firstName.toLowerCase() + "%");
+        return startsWith("firstName", firstName);
     }
 
     public static Specification<UserEntity> middleNameStartsWith(String middleName) {
-        return (root, query, criteriaBuilder) ->
-                (middleName == null || middleName.isBlank()) ? null
-                        : criteriaBuilder.like(criteriaBuilder.lower(root.get(middleName)), middleName.toLowerCase() + "%");
+        return startsWith("middleName", middleName);
     }
 
     public static Specification<UserEntity> surnameStartsWith(String surname) {
-        return (root, query, criteriaBuilder) ->
-                (surname == null || surname.isBlank()) ? null
-                        : criteriaBuilder.like(criteriaBuilder.lower(root.get("surname")), surname.toLowerCase() + "%");
+        return startsWith("surname", surname);
     }
 
     public static Specification<UserEntity> secondSurnameStartsWith(String secondSurname) {
-        return (root, query, criteriaBuilder) ->
-                (secondSurname == null || secondSurname.isBlank()) ? null
-                        : criteriaBuilder.like(criteriaBuilder.lower(root.get("secondSurname")), secondSurname.toLowerCase() + "%");
+        return startsWith("secondSurname", secondSurname);
+    }
+
+    public static Specification<UserEntity> phoneStartsWith(String phone) {
+        return startsWith("phone", phone);
     }
 
     public static Specification<UserEntity> userRoleIs(Role role) {
@@ -48,4 +61,12 @@ public class UserSpecification {
                         : criteriaBuilder.equal(root.get("active"), active);
     }
 
+    private static Specification<UserEntity> startsWith(String attribute, String value) {
+        return (root, query, criteriaBuilder) ->
+                (value == null || value.isBlank()) ? null
+                        : criteriaBuilder.like(
+                                criteriaBuilder.lower(root.get(attribute)),
+                                value.trim().toLowerCase() + "%"
+                        );
+    }
 }

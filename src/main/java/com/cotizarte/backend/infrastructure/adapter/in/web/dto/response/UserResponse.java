@@ -3,8 +3,10 @@ package com.cotizarte.backend.infrastructure.adapter.in.web.dto.response;
 import com.cotizarte.backend.domain.enums.Role;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+@Getter
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
@@ -27,5 +29,4 @@ public class UserResponse {
     private Role role;
 
     private boolean active;
-
 }

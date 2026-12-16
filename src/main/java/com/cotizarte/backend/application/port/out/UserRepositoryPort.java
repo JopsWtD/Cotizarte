@@ -15,6 +15,8 @@ public interface UserRepositoryPort {
 
     Optional<User> findByEmail(String email);
 
+    boolean existsByEmail(String email);
+
     Page<User> search(UserSearchCriteria userSearchCriteria, Pageable pageable);
 
 }

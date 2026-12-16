@@ -2,32 +2,46 @@ package com.cotizarte.backend.application.usecases.user;
 
 import com.cotizarte.backend.application.port.in.user.IUpdateUserUseCase;
 import com.cotizarte.backend.application.port.out.UserRepositoryPort;
+import com.cotizarte.backend.domain.exception.EmailAlreadyExistsException;
 import com.cotizarte.backend.domain.exception.UserNotFoundException;
 import com.cotizarte.backend.domain.model.User;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+/**
+ * Solo modifica los datos personales. Conserva ID, contraseña, rol y estado del usuario existente.
+ */
+@Service
 @RequiredArgsConstructor
-@Component
 public class UpdateUserUseCaseImpl implements IUpdateUserUseCase {
 
     private final UserRepositoryPort userRepositoryPort;
 
     @Override
+    @Transactional
     public User updateUser(Long id, User user) {
 
-        User existingUser = userRepositoryPort.findById(id).orElseThrow(() -> new
-                UserNotFoundException("No existe un usuario con el ID: "+id));
+        User existingUser = userRepositoryPort.findById(id)
+                .orElseThrow(() -> new UserNotFoundException("No existe un usuario con el ID: " + id));
 
-        if (!existingUser.getEmail().equalsIgnoreCase(user.getEmail())) {
-            User existingUserWithEmail = userRepositoryPort.findByEmail(user.getEmail()).orElse(null);
-            if (existingUserWithEmail != null) {
-                throw new IllegalStateException("Ya existe un usuario con ese email: "+user.getEmail());
-            }
+        String newEmail = user.getEmail().trim();
+
+        if (!existingUser.getEmail().equalsIgnoreCase(newEmail)) {
+            userRepositoryPort.findByEmail(newEmail)
+                    .filter(other -> !other.getId().equals(id))
+                    .ifPresent(other -> {
+                        throw new EmailAlreadyExistsException("Ya existe un usuario registrado con el correo: " + newEmail);
+                    });
         }
 
-        return userRepositoryPort.save(existingUser.toBuilder().id(user.getId()).email(user.getEmail()).password(user.getPassword())
-                .firstName(user.getFirstName()).middleName(user.getFirstName()).surname(user.getSurname())
-                .secondSurname(user.getSecondSurname()).phone(user.getPhone()).role(user.getRole()).active(user.isActive()).build());
+        existingUser.setEmail(newEmail);
+        existingUser.setFirstName(user.getFirstName());
+        existingUser.setMiddleName(user.getMiddleName());
+        existingUser.setSurname(user.getSurname());
+        existingUser.setSecondSurname(user.getSecondSurname());
+        existingUser.setPhone(user.getPhone());
+
+        return userRepositoryPort.save(existingUser);
     }
 }

@@ -3,15 +3,19 @@ package com.cotizarte.backend.infrastructure.adapter.out.mysql.mapper;
 import com.cotizarte.backend.domain.model.User;
 import com.cotizarte.backend.infrastructure.adapter.out.mysql.entity.UserEntity;
 
-public class UserMapper {
+public final class UserMapper {
+
+    private UserMapper() {
+    }
 
     public static UserEntity toEntity(User user) {
 
         if (user == null) return null;
 
         return UserEntity.builder().id(user.getId()).email(user.getEmail()).password(user.getPassword())
-                .firstName(user.getFirstName()).middleName(user.getMiddleName()).surname(user.getSurname()).
-                secondSurname(user.getSecondSurname()).phone(user.getPhone()).role(user.getRole()).active(user.isActive()).build();
+                .firstName(user.getFirstName()).middleName(user.getMiddleName()).surname(user.getSurname())
+                .secondSurname(user.getSecondSurname()).phone(user.getPhone()).role(user.getRole())
+                .active(user.isActive()).build();
     }
 
     public static User toModel(UserEntity userEntity) {
