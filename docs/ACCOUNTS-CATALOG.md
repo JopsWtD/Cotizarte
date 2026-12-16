@@ -148,13 +148,4 @@ Ejemplos:
 - **Nombres únicos por repostería.** Categorías, tamaños y productos no repiten nombre dentro de la repostería, y las variantes no lo repiten dentro del producto. Se valida antes de guardar y además lo respalda el `UNIQUE` (409). Con la collation `utf8mb4_0900_ai_ci`, la comparación no distingue mayúsculas ni tildes.
 - **Valores históricos.** Cambiar precios o pesos no altera los pedidos existentes, que guardan sus valores en `order_details`.
 
-## 6. Verificación realizada y pendiente
-
-Realizada en el entorno de desarrollo (sin acceso a Maven Central):
-- Compilación con `javac` sin dependencias: no hay errores de sintaxis y no queda ninguna referencia sin resolver entre clases del proyecto. Los únicos errores son los tipos de Spring, Jakarta y Lombok, que no estaban disponibles.
-- Verificación automática de que cada getter, setter y builder de Lombok usado corresponde a un campo real.
-- Verificación automática de las 9 entidades JPA contra el SQL: tablas, columnas, nulabilidad y columnas `TEXT`.
-
-Pendiente en el equipo local:
-- `./mvnw clean compile` y `./mvnw spring-boot:run` contra MySQL con `ddl-auto=validate`.
-- Probar con Postman: login, 401 sin token, 403 al tocar la repostería de otro administrador, 409 por duplicados y el flujo del marketplace.
+Consulta las pruebas y rutas de ejecución actuales en el [README](../README.md).
