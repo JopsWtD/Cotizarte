@@ -165,6 +165,8 @@ class WorkflowTest {
             call("POST",root+"availability-slots",admin,Map.of("status","AVAILABLE","startDatetime",start.toString(),
                     "endDatetime",start.plusHours(1).toString()),201);
             call("POST","customers/me/addresses",client,Map.of("rawAddress","Calle 1 # 2-3"),201);
+            call("POST",root+"orders",client,Map.of("addressId",1,"availabilitySlotId",1,
+                    "items",List.of(Map.of("productVariantId",1,"quantity",0))),400);
             for (int quantity : List.of(2,1)) {
                 call("POST",root+"orders",client,Map.of("addressId",1,"availabilitySlotId",1,
                         "items",List.of(Map.of("productVariantId",1,"quantity",quantity))),quantity==2?409:201);

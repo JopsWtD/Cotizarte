@@ -10,4 +10,4 @@ import com.cotizarte.backend.domain.enums.*;
 
 public record CreateOrderRequest(@NotNull @Positive Long addressId,
                                  @NotNull @Positive Long availabilitySlotId,
-                                 @NotEmpty @Size(max = 100) @Valid List<@NotNull OrderLineRequest> items) {}
+                                 @NotEmpty @Size(max = 100) List<@Valid @NotNull OrderLineRequest> items) {}

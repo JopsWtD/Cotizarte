@@ -19,7 +19,7 @@ public class RecipeRequest {
     @NotNull @DecimalMin("0") @DecimalMax("20") @Digits(integer = 3, fraction = 2)
     private BigDecimal wastePercentage;
 
-    @NotEmpty @Size(max = 100) @Valid
-    private List<@NotNull RecipeDetailRequest> details;
+    @NotEmpty @Size(max = 100)
+    private List<@Valid @NotNull RecipeDetailRequest> details;
 
 }
